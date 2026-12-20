@@ -1,10 +1,10 @@
 // ── Constants ────────────────────────────────────────────────────────────────
 
-pub const RUNC_VERSION: &str = "v1.5.2";
-pub const CNI_VERSION: &str = "v1.9.1";
-pub const CONTAINERD_VERSION: &str = "v2.4.2";
-pub const K8S_VERSION: &str = "v1.37.1";
-pub const CILIUM_VERSION: &str = "v0.20.1";
+pub const RUNC_VERSION: &str = "v1.6.1";
+pub const CNI_VERSION: &str = "v1.10.0";
+pub const CONTAINERD_VERSION: &str = "v2.4.3";
+pub const K8S_VERSION: &str = "v1.38.0";
+pub const CILIUM_VERSION: &str = "v0.20.3";
 
 pub const CONFIG_FILENAME: &str = "config.toml";
 
