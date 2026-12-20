@@ -19,13 +19,14 @@ use std::{fs, io, path::Path, process::Command as ProcCommand};
 fn main() -> Result<()> {
     let cli = Cli::parse();
     let assume_yes = cli.assume_yes;
+    let config = cli.config.as_path();
 
     match cli.command {
-        Command::Generate => generate()?,
+        Command::Generate => generate(config)?,
         Command::Install { default } => {
-            install_common(assume_yes, default)?;
+            install_common(assume_yes, default, config)?;
         }
-        Command::Outdated => outdated()?,
+        Command::Outdated => outdated(config)?,
     }
 
     Ok(())

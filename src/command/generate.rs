@@ -1,7 +1,6 @@
 use crate::fs;
 use crate::r#const::CILIUM_VERSION;
 use crate::r#const::CNI_VERSION;
-use crate::r#const::CONFIG_FILENAME;
 use crate::r#const::CONTAINERD_VERSION;
 use crate::r#const::K8S_VERSION;
 use crate::r#const::RUNC_VERSION;
@@ -11,8 +10,8 @@ use crate::r#struct::{
 use crate::ContainerdConfig;
 use anyhow::{Context, Result};
 
-/// Write a `config.toml` scaffold to the current working directory.
-pub fn generate() -> Result<()> {
+/// Write a config scaffold to `path` (`config.toml` in the current directory by default).
+pub fn generate(path: &std::path::Path) -> Result<()> {
     let config = build_config(
         RUNC_VERSION,
         CNI_VERSION,
@@ -22,8 +21,8 @@ pub fn generate() -> Result<()> {
     );
     let toml_string =
         toml::to_string_pretty(&config).with_context(|| "failed to serialize config to TOML")?; // 👈 serialize here
-    fs::write(CONFIG_FILENAME, toml_string)
-        .with_context(|| format!("failed to write `{CONFIG_FILENAME}`"))?;
+    fs::write(path, toml_string)
+        .with_context(|| format!("failed to write `{}`", path.display()))?;
     Ok(())
 }
 

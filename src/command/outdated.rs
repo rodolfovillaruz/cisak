@@ -8,8 +8,8 @@ use colored::Colorize;
 // ── Outdated command ──────────────────────────────────────────────────────────
 
 /// Check for newer versions of installed components.
-pub fn outdated() -> Result<()> {
-    let cfg = load_config()?;
+pub fn outdated(config_path: &std::path::Path) -> Result<()> {
+    let cfg = load_config(config_path)?;
 
     println!(
         "{}\n",

@@ -12,6 +12,10 @@ pub struct Cli {
     #[arg(short = 'y', long = "assume-yes", global = true)]
     pub assume_yes: bool,
 
+    /// Path to the config file
+    #[arg(short = 'c', long = "config", global = true, value_name = "PATH", default_value = crate::r#const::CONFIG_FILENAME)]
+    pub config: std::path::PathBuf,
+
     #[command(subcommand)]
     pub command: Command,
 }

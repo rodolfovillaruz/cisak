@@ -27,7 +27,7 @@ use std::path::PathBuf;
 /// `install worker`.  Control-plane continues with [`kubeadm_init`],
 /// [`cilium_cni_install`], and [`cilium_cni_status_wait`] afterwards; a worker
 /// node stops here.
-pub fn install_common(assume_yes: bool, use_default: bool) -> Result<()> {
+pub fn install_common(assume_yes: bool, use_default: bool, config_path: &Path) -> Result<()> {
     let cfg = if use_default {
         build_config(
             RUNC_VERSION,
@@ -37,7 +37,7 @@ pub fn install_common(assume_yes: bool, use_default: bool) -> Result<()> {
             CILIUM_VERSION,
         )
     } else {
-        load_config()?
+        load_config(config_path)?
     };
 
     // ── runc ─────────────────────────────────────────────────────────────────

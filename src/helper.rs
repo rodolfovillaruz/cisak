@@ -1,5 +1,4 @@
 use crate::fs;
-use crate::r#const::CONFIG_FILENAME;
 use crate::r#struct::Config;
 use anyhow::{Context, Result};
 use colored::Colorize;
@@ -102,10 +101,10 @@ pub fn download(url: &str, dest: &Path, assume_yes: bool) -> Result<()> {
     Ok(())
 }
 
-pub fn load_config() -> Result<Config> {
-    let raw = fs::read_to_string(CONFIG_FILENAME)
-        .with_context(|| format!("failed to read `{CONFIG_FILENAME}`"))?;
-    toml::from_str::<Config>(&raw).with_context(|| format!("failed to parse `{CONFIG_FILENAME}`"))
+pub fn load_config(path: &std::path::Path) -> Result<Config> {
+    let raw =
+        fs::read_to_string(path).with_context(|| format!("failed to read `{}`", path.display()))?;
+    toml::from_str::<Config>(&raw).with_context(|| format!("failed to parse `{}`", path.display()))
 }
 
 /// Fetch the latest release tag from a GitHub repository.
